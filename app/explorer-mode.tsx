@@ -39,9 +39,9 @@ const missions = [
     fact: 'Pastelería Dona Silvia prepara productos dulces en Santa Bárbara.',
   },
   {
-    name: 'Copihues de Rucalhue', title: 'Artesanía en Quilaco', icon: '🌺',
+    name: 'Copihues de Rucalhue', title: 'Un vivero en Quilaco', icon: '🌺',
     clue: '¿Qué emprendimiento lleva el nombre de una flor? Busca Copihues de Rucalhue.',
-    fact: 'Copihues de Rucalhue es un emprendimiento de artesanía en Quilaco.',
+    fact: 'Copihues de Rucalhue es un vivero en Vaitea, en el kilómetro 30 de la ruta Q-75, Quilaco.',
   },
   {
     name: 'Turismo Rumbo Sur', title: 'Una excursión guiada', icon: '🧭',
