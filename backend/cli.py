@@ -1,3 +1,4 @@
+# Ofrece tareas de instalación y mantenimiento que se ejecutan desde la terminal.
 """Operaciones locales: python -m backend.cli --help."""
 from contextlib import closing
 import argparse

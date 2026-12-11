@@ -1,3 +1,4 @@
+# Implementa el lanzador de Quíbar para PowerShell.
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 Set-Location (Join-Path $PSScriptRoot '..\..')

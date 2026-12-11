@@ -1,3 +1,4 @@
+# Determina cuándo se ejecuta la limpieza.
 [Unit]
 Description=Limpieza diaria de datos de uso Quibar
 [Timer]

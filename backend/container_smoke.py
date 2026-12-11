@@ -1,3 +1,4 @@
+# Comprueba servicios y datos básicos de una instalación en contenedores.
 """HTTP acceptance against an isolated Compose project (never a real catalog)."""
 import os
 

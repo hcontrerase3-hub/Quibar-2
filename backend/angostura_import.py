@@ -1,3 +1,4 @@
+# Transforma las fichas turísticas de Angostura en registros aptos para el catálogo.
 """Extracción e importación auditable de emprendedores desde angosturadelbiobio.cl."""
 from collections import Counter
 from datetime import datetime, timezone
@@ -266,6 +267,7 @@ def _build_description_and_summary(name: str, source_cat: str, lines: list[str])
     return summary, description
 
 
+# Obtiene y transforma la fuente externa en un manifiesto revisable.
 def fetch_manifest(output_path: Path, images_dir: Path, report_path: Path | None = None) -> dict:
     req = urllib.request.Request(WP_API_URL, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -426,6 +428,7 @@ def _write_missing_coords_report(entries: list[dict], report_path: Path) -> None
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# Aplica los registros preparados a la base operativa.
 def apply_manifest(manifest_path: Path, images_dir: Path | None, admin_id: int) -> dict:
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     entries = manifest.get("entries")

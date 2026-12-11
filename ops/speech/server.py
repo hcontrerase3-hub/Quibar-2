@@ -1,3 +1,4 @@
+# Carga la voz local y convierte texto en audio para el tótem.
 """Spanish speech runs on CPU; no visitor audio/text is persisted."""
 from collections import OrderedDict
 import io

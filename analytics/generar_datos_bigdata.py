@@ -1,3 +1,4 @@
+# Genera datos sintéticos para probar los análisis de actividad.
 """Generador y cargador masivo (> 3,4M eventos / > 5M registros) para bd_quibar_analytics.
 
 Analiza exclusivamente el ÚNICO tótem físico de Quíbar:

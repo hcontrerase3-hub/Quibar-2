@@ -1,3 +1,4 @@
+# Añade el esquema que requiere el registro de actividad del tótem.
 """Telemetría anónima enriquecida y sesiones efímeras para analítica Big Data."""
 from alembic import op
 import sqlalchemy as sa

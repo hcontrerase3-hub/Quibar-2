@@ -1,3 +1,4 @@
+# Adapta los servicios de Compose al desarrollo interactivo.
 services:
   app:
     command: [python, -m, backend.container_ops, develop]

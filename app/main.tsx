@@ -1,3 +1,4 @@
+// Arranca React y selecciona la vista pública o el panel administrativo según la URL.
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "@fontsource/montserrat/400.css";

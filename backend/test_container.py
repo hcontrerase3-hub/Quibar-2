@@ -1,3 +1,4 @@
+# Comprueba el flujo de operaciones y mantenimiento para contenedores.
 """Container data transfer never changes the source or replaces populated state."""
 from contextlib import closing
 import os

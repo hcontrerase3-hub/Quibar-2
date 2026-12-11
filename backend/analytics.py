@@ -1,3 +1,4 @@
+# Registra actividad del tótem y sincroniza los eventos con la base analítica.
 """Telemetría anónima de Quíbar y sincronización con bd_quibar_analytics (MySQL/MariaDB)."""
 from __future__ import annotations
 
@@ -59,6 +60,7 @@ def _close_reason_for(event_type: str, current_reason: str) -> str:
     return current_reason
 
 
+# Guarda el evento operativo de la visita para su análisis posterior.
 def record_telemetry(
     tipo_evento: str,
     *,
@@ -128,6 +130,7 @@ def _naive_utc(dt: datetime | None) -> datetime:
     return dt
 
 
+# Transfiere los datos de actividad desde el sistema local a MySQL.
 def sync_to_mysql(*, init_schema: bool = False) -> dict[str, int]:
     """Sincroniza dimensiones del catálogo de Quíbar y eventos locales hacia bd_quibar_analytics."""
     from analytics.db_config import apply_schema, connect_mysql

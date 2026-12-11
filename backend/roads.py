@@ -1,3 +1,4 @@
+# Instala los datos viales que necesita el servicio de rutas.
 """Importación explícita de una extracción vial OSM PBF; nunca borra el grafo previo."""
 from datetime import datetime, timezone
 import os

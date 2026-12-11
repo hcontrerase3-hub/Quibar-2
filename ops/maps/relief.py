@@ -1,3 +1,4 @@
+# Procesa la información de relieve de la cartografía.
 """Prepare a verified, local Copernicus GLO-30 hillshade. Run in the map container."""
 import argparse
 from datetime import datetime, timezone

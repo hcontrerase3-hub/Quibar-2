@@ -1,3 +1,4 @@
+# Añade el campo para el logotipo de un comercio.
 """Permitir logotipo opcional en comercios sin alterar fichas existentes."""
 from alembic import op
 import sqlalchemy as sa

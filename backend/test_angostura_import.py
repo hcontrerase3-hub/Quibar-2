@@ -1,3 +1,4 @@
+# Prueba la extracción y normalización de la fuente de Angostura.
 """Pruebas unitarias para la importación de emprendedores desde angosturadelbiobio.cl."""
 import json
 import os

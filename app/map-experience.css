@@ -1,3 +1,4 @@
+/* Organiza el mapa, los marcadores y los paneles de exploración y rutas. */
 /* Hallmark · v2.0.0 · theme: custom · redesign: full · scope: app · idea: "Full-bleed territorial map with floating retractable Colbún explorer" · vibe: "utilitario alto contraste táctil Colbún" · paper/display/accent: light/grotesk-heavy/chromatic-blue */
 .map-app{height:100dvh;min-height:560px;background:var(--background);color:var(--foreground);display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-display)}
 .map-app button{cursor:pointer;font:inherit;min-height:44px;touch-action:manipulation;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .1s ease}

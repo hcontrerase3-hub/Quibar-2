@@ -1,3 +1,4 @@
+// Comprueba los estados de carga y respuesta de la tarjeta del tiempo.
 import { afterEach, expect, test, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import WeatherCard from "./weather-card";

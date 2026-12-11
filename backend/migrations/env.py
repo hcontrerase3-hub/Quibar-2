@@ -1,3 +1,4 @@
+# Conecta Alembic con la base y los modelos para aplicar las revisiones de esquema.
 from alembic import context
 from backend.models import Base
 

@@ -1,3 +1,4 @@
+# Conecta las rutas web con los archivos compilados de la interfaz.
 """Entrega de la SPA compilada por Vite desde el mismo origen que la API."""
 import os
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Prepara puntos ficticios para comprobar recorridos sin confundirlos con fichas reales.
 """Lotes explícitos de lugares ficticios sobre caminos OSM, sin carga automática."""
 from collections import Counter
 from datetime import datetime, timezone

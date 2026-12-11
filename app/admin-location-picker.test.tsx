@@ -1,3 +1,4 @@
+// Prueba la selección y revisión de coordenadas desde el panel.
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import AdminLocationPicker from "./admin-location-picker";

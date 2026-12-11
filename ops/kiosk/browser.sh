@@ -1,4 +1,5 @@
 #!/bin/bash
+# Inicia el navegador en la modalidad de tótem.
 set -Eeuo pipefail
 browser=""
 for candidate in chromium chromium-browser google-chrome; do

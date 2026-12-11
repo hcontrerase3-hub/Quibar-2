@@ -1,3 +1,4 @@
+// Contiene utilidades usadas al buscar y comparar textos del catálogo.
 import { BedDouble, Coffee, Mountain, Palette, Scissors, ShoppingBag, Tent, UtensilsCrossed } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 

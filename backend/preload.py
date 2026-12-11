@@ -1,3 +1,4 @@
+# Prepara el modelo configurado para que esté disponible al usar el asistente.
 """Carga el modelo local antes de abrir el tótem para evitar esperas en la primera consulta."""
 
 import sys

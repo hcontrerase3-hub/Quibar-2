@@ -1,3 +1,4 @@
+// Configura el entorno en que se ejecutan las pruebas del frontend.
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";

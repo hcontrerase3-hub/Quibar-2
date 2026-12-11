@@ -1,3 +1,4 @@
+# Verifica qué lugares y coordenadas pueden aparecer públicamente.
 """Circuito geográfico, aprobación y ubicación del tótem con datos sintéticos."""
 import io
 import os

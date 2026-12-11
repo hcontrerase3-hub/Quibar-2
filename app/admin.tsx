@@ -1,3 +1,4 @@
+// Gestiona la sesión del panel y el flujo de revisión de comercios, fotos y ubicaciones.
 import TerritoryAdmin, { sectors } from "./territory-admin";
 import AdminLocationPicker from "./admin-location-picker";
 import { useEffect, useRef, useState } from "react";
@@ -62,6 +63,7 @@ export default function Admin() {
   const [users, setUsers] = useState<User[]>([]);
   const [userDraft, setUserDraft] = useState<User | null>(null);
 
+  // Centraliza las llamadas al backend desde el panel.
   async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
     const headers = new Headers(options.headers);
     if (options.body && !(options.body instanceof FormData)) headers.set("Content-Type", "application/json");
@@ -112,6 +114,7 @@ export default function Admin() {
     event.preventDefault();
     run(async () => { const session = await api<Session>("/session", { method: "POST", body: JSON.stringify({ email, password }) }); setUser(session); setPassword(""); });
   }
+  // Carga la ficha seleccionada en el formulario.
   function edit(key: keyof Business, value: unknown) {
     setDraft(current => current ? {
       ...current, [key]: value,
@@ -124,6 +127,7 @@ export default function Admin() {
       location_verified: current.latitude === latitude && current.longitude === longitude ? current.location_verified : false,
     } : current);
   }
+  // Envía la edición o la ficha nueva para guardarla.
   function save(event: FormEvent) {
     event.preventDefault();
     if (!draft) return;

@@ -1,3 +1,4 @@
+# Cubre comportamiento de la API y del asistente de Quíbar.
 """Pruebas de aceptación del catálogo, el diálogo y el límite de confianza."""
 
 from contextlib import closing

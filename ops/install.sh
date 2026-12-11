@@ -1,4 +1,5 @@
 #!/bin/bash
+# Prepara la instalación y los archivos de operación del equipo.
 set -Eeuo pipefail
 usage() { echo "Uso: sudo ops/install.sh /ruta/repository [--kiosk] [--dry-run]"; }
 [[ $# -ge 1 ]] || { usage; exit 1; }

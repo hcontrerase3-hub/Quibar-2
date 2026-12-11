@@ -1,4 +1,5 @@
 #!/bin/sh
+# Prepara el servicio con los datos viales disponibles e inicia Valhalla.
 set -eu
 mkdir -p /state/routing
 if [ ! -e /custom_files/region.osm.pbf ] && [ ! -L /custom_files ]; then

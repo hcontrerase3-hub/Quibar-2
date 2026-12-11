@@ -1,3 +1,4 @@
+# Genera la representación visual de las teselas.
 """Render genuine OSM geometry into an offline raster MBTiles, without tile scraping."""
 import argparse
 from collections import Counter

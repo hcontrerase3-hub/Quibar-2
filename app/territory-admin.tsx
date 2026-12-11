@@ -1,3 +1,4 @@
+// Edita los atractivos del circuito y la ubicación desde la que salen las rutas.
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 export const sectors = ['Santa Bárbara', 'Huequecura', 'Ralco', 'Quilaco'];

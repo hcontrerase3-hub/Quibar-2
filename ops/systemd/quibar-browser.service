@@ -1,3 +1,4 @@
+# Supervisa el navegador del tótem.
 [Unit]
 Description=Navegador público Quibar en modo kiosco
 After=graphical-session.target

@@ -1,3 +1,4 @@
+# Verifica el resultado de la generación cartográfica.
 """Validate the upstream checksum before accepting a country download."""
 import hashlib
 from pathlib import Path

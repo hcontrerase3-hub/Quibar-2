@@ -1,3 +1,4 @@
+// Muestra la mascota, el chat, las sugerencias y los controles de voz.
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, MapPin, Minimize2, Navigation, Send, Sparkles, Square, Volume2 } from 'lucide-react';
 import type { AssistantMood, Place, QuickReply } from './map-types';

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Prueba la integración con el servicio real de recorridos.
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 project="quibar-geographic-$$"

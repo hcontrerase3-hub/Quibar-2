@@ -1,3 +1,4 @@
+# Prepara componentes cartográficos usados al generar el mapa.
 """Shared extents for raster tiles and the elevation preparation."""
 import math
 

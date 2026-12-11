@@ -1,3 +1,4 @@
+# Define cómo systemd ejecuta la aplicación.
 [Unit]
 Description=Quibar API y aplicación local
 After=network.target

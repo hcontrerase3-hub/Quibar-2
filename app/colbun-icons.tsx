@@ -1,3 +1,4 @@
+// Agrupa iconos vectoriales usados en la interfaz territorial.
 import type { SVGProps } from 'react';
 export type ColbunIconComponent = (props: SVGProps<SVGSVGElement> & { size?: number }) => React.JSX.Element;
 

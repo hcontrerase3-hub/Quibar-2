@@ -1,3 +1,4 @@
+# Genera los datos controlados para la prueba de recorridos.
 """Write a tiny SYNTHETIC road graph for disposable Docker acceptance only."""
 import argparse
 from pathlib import Path

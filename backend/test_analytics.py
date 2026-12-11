@@ -1,3 +1,4 @@
+# Prueba el registro y procesamiento de datos de actividad.
 """Pruebas de telemetría anónima, sesiones efímeras y preparación analítica (migración 0006)."""
 import os
 import tempfile

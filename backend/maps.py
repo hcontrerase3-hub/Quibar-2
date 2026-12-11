@@ -1,3 +1,4 @@
+# Valida y prepara el archivo de teselas MBTiles para servir el mapa local.
 """Instalación atómica de paquetes cartográficos raster MBTiles."""
 from contextlib import closing
 import os
@@ -9,6 +10,7 @@ from .db import db_path
 from .public import tile_path
 
 
+# Lee los metadatos del paquete de teselas para comprobar su compatibilidad.
 def inspect_map(path: Path):
     if not path.is_file():
         raise ValueError("No se encontró el archivo MBTiles")
@@ -28,6 +30,7 @@ def inspect_map(path: Path):
         raise ValueError("El archivo no tiene la estructura MBTiles esperada") from error
 
 
+# Copia el mapa validado a la ubicación que consulta el servidor.
 def install_map(source: Path, replace=False):
     info = inspect_map(source)
     target = tile_path()

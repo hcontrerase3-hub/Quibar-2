@@ -1,3 +1,4 @@
+-- Define la estructura SQL que almacena los datos para los reportes.
 -- =============================================================================
 -- Quíbar · Base de Datos Analítica Relacional (3FN) para Big Data y ML
 -- Motor: MariaDB / MySQL (InnoDB, utf8mb4)

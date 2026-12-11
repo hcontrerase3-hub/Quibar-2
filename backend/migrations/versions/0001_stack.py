@@ -1,3 +1,4 @@
+# Crea el esquema inicial de la base operativa.
 """Stack relacional y migración del catálogo original."""
 from alembic import op
 import sqlalchemy as sa

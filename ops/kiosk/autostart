@@ -1,4 +1,5 @@
 #!/bin/bash
+# Configura qué se inicia automáticamente en la sesión del tótem.
 set -Eeuo pipefail
 xset s off
 xset s noblank

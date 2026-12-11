@@ -1,3 +1,4 @@
+// Agrupa el envío de métricas y el identificador temporal de visita.
 export type MetricEvent =
   | "INICIO_SESION"
   | "FILTRO"

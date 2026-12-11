@@ -1,3 +1,4 @@
+// Comprueba cómo el mapa representa la selección y los datos territoriales.
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import L from "leaflet";

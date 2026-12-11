@@ -1,3 +1,4 @@
+# Verifica recorridos y acciones relacionadas con las rutas.
 """Rutas, desvíos y voz: grafo simulado, nunca datos reales de visitantes."""
 import copy
 import unittest

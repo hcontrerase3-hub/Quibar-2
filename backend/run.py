@@ -1,3 +1,4 @@
+# Punto de arranque del servidor de aplicación fuera del flujo principal de Compose.
 """Servidor local de producción; lee la configuración del archivo .env."""
 import os
 import uvicorn

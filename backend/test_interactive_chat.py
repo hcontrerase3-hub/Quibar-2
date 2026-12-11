@@ -1,3 +1,4 @@
+# Verifica las respuestas del asistente cuando la consulta afecta un recorrido.
 """Pruebas del recomendador conversacional interactivo y RAG anti-alucinaciones."""
 
 import os

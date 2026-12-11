@@ -1,3 +1,4 @@
+# Aplica los ajustes de Compose para el despliegue.
 # Production overlay for nicolas-gserver (100.97.53.61) behind Cloudflare Tunnel.
 # Reuses host Ollama (QUIBAR_OLLAMA_MODE=remote) and binds persistent state to host directories.
 

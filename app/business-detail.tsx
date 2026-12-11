@@ -1,3 +1,4 @@
+// Presenta la galería y la ubicación de una ficha usando los datos del catálogo.
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import { QRCodeSVG } from "qrcode.react";
@@ -7,6 +8,7 @@ import { track } from "../lib/metrics";
 import "leaflet/dist/leaflet.css";
 import "./business-detail.css";
 
+// Permite recorrer las fotos asociadas a la ficha.
 export function PhotoGallery({ business }: { business: Business }) {
   const [active, setActive] = useState<number | null>(null);
   useEffect(() => setActive(null), [business.id]);
@@ -16,6 +18,7 @@ export function PhotoGallery({ business }: { business: Business }) {
 }
 
 type MapInfo = { available: boolean; minZoom?: number; maxZoom?: number; attribution?: string };
+// Inicializa el mapa de detalle para mostrar la ubicación del lugar.
 function LocalMap({ latitude, longitude }: { latitude: number; longitude: number }) {
   const container = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState("Cargando mapa local…");

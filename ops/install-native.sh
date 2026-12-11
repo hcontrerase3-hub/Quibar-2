@@ -1,4 +1,5 @@
 #!/bin/bash
+# Prepara la modalidad de instalación nativa.
 set -Eeuo pipefail
 usage() { echo "Uso: sudo ops/install.sh /ruta/release [--kiosk] [--dry-run]"; }
 [[ $# -ge 1 ]] || { usage; exit 1; }

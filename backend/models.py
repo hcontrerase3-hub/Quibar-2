@@ -1,3 +1,4 @@
+# Define las tablas y relaciones que usa SQLAlchemy para el catálogo, las sesiones y los eventos.
 """Modelo relacional del catálogo y administración local de Quíbar."""
 from datetime import datetime, timezone
 

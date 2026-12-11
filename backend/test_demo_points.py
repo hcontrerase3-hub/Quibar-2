@@ -1,3 +1,4 @@
+# Prueba la generación y el filtrado de los puntos ficticios.
 """Lotes de demostración: transacciones, migración y conservación de datos."""
 import copy
 import os

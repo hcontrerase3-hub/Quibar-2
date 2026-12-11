@@ -1,3 +1,4 @@
+# Permite identificar los atractivos de demostración.
 """Identificar atractivos ficticios sin cambiar los lugares existentes."""
 from alembic import op
 import sqlalchemy as sa

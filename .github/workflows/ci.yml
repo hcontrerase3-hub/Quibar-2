@@ -1,3 +1,4 @@
+# Automatiza las comprobaciones que ejecuta GitHub Actions.
 name: Comprobar Quibar
 on:
   workflow_dispatch:

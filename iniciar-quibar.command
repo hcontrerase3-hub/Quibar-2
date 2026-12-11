@@ -1,4 +1,5 @@
 #!/bin/bash
+# Ofrece un acceso de arranque desde macOS.
 set -Eeuo pipefail
 cd -- "$(dirname -- "$0")"
 command -v node >/dev/null || { echo "Instala Node.js 22.13 o posterior"; exit 1; }

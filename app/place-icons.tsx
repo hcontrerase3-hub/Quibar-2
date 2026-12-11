@@ -1,3 +1,4 @@
+// Selecciona la iconografía de cada lugar para el mapa y las listas.
 import {
   ColbunActivityIcon,
   ColbunCampIcon,

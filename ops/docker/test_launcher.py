@@ -1,3 +1,4 @@
+# Prueba cómo el lanzador prepara y ejecuta los comandos de instalación.
 """Dispatch checks without Docker or real project data: python -m unittest discover -s ops/docker."""
 import os
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Construye el contenedor que atiende las peticiones de voz.
 FROM python:3.12-slim-trixie
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 WORKDIR /voice

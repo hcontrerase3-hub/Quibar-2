@@ -1,3 +1,4 @@
+# Expone los recursos públicos del tótem, como mapa, imágenes, tiempo y eventos.
 """Recursos públicos: mapas locales, fotos aprobadas y métricas sin datos personales."""
 from contextlib import closing
 import os
@@ -52,6 +53,7 @@ def map_info():
 
 
 @router.get("/tiles/{z}/{x}/{y}")
+# Devuelve la tesela solicitada por el mapa para un nivel de zoom y sus coordenadas.
 def tile(z: int, x: int, y: int):
     path = tile_path()
     if not 0 <= z <= 19 or not (0 <= x < 2 ** z and 0 <= y < 2 ** z) or not path.is_file():
@@ -245,6 +247,7 @@ def weather_coordinates() -> tuple[float, float, str]:
 
 
 @router.get("/api/quibar/weather")
+# Resuelve el tiempo que se presenta en la interfaz territorial.
 async def current_weather():
     """Consulta el clima actual en Open-Meteo para el Centro de Visitantes con caché breve."""
     latitude, longitude, label = weather_coordinates()

@@ -1,3 +1,4 @@
+/* Define la disposición del panel, los formularios y los estados de las fichas. */
 .admin-shell,.admin-login{min-height:100vh;background:var(--background);color:var(--colbun-ink);font-family:var(--font-display)}
 .admin-login{display:grid;place-items:center;padding:32px}
 .admin-login-card{position:relative;overflow:hidden;width:min(470px,100%);padding:40px;background:var(--colbun-white);border:1px solid var(--border);border-radius:18px;box-shadow:var(--colbun-shadow-lg)}

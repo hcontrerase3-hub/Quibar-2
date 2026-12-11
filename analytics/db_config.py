@@ -1,3 +1,4 @@
+# Centraliza la configuración de conexión usada por el flujo analítico.
 """Configuración centralizada de conexión MySQL/MariaDB y JDBC para Quíbar Analytics."""
 from __future__ import annotations
 

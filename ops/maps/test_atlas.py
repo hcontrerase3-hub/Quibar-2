@@ -1,3 +1,4 @@
+# Comprueba las funciones usadas para preparar el atlas.
 """Geographic and preservation checks; run with the cartography container."""
 import io
 import json

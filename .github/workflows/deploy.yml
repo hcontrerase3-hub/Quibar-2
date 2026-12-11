@@ -1,3 +1,4 @@
+# Define el flujo automatizado de despliegue.
 name: Deploy Quibar
 
 on:

@@ -1,3 +1,4 @@
+/* Estilos de las misiones, las pistas visuales y los sellos del Modo explorador. */
 .quibar-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);grid-template-rows:auto minmax(0,1fr);height:100dvh;background:#edf7f2;color:#152f2b;}
 .quibar-explorer>header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#fff;border-bottom:3px solid #157663;}
 .quibar-explorer>header strong,.quibar-explorer button{display:inline-flex;align-items:center;gap:8px;}

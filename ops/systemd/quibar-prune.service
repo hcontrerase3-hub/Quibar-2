@@ -1,3 +1,4 @@
+# Ejecuta la tarea programada de limpieza.
 [Unit]
 Description=Retención local de métricas y sesiones Quibar
 After=quibar.service

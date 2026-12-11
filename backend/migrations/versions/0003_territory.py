@@ -1,3 +1,4 @@
+# Extiende la base con datos territoriales usados por el mapa.
 """Circuito Santa Bárbara–Huequecura–Ralco, sin inventar ubicaciones."""
 from alembic import op
 import sqlalchemy as sa

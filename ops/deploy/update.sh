@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Actualiza la instalación a partir del código y la configuración de despliegue.
 set -Eeuo pipefail
 
 # Pull-based updater for Quibar on nicolas-gserver.

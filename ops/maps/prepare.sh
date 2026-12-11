@@ -1,4 +1,5 @@
 #!/bin/bash
+# Coordina la preparación de los insumos y la generación cartográfica.
 # Explicit, reproducible data preparation; never downloads public OSM raster tiles.
 set -Eeuo pipefail
 style=classic

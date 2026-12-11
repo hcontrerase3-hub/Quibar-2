@@ -1,4 +1,5 @@
 #!/bin/bash
+# Ofrece acciones de operación de la instalación.
 set -Eeuo pipefail
 [[ "$EUID" -eq 0 ]] || { echo "Usa sudo quibar-manage ..." >&2; exit 1; }
 [[ -f /etc/quibar.env ]] || { echo "Falta /etc/quibar.env" >&2; exit 1; }

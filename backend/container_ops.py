@@ -1,3 +1,4 @@
+# Reúne operaciones de respaldo, restauración e inicialización del modelo en Docker.
 """Container lifecycle and offline data transfer; no host Python is required."""
 import argparse
 from contextlib import closing
@@ -27,6 +28,7 @@ def snapshot(source, target):
     target.chmod(0o600)
 
 
+# Genera un respaldo a partir de una instantánea de la base y los recursos.
 def backup(destination=None):
     """Caller stops writers first; stdout is exclusively the archive stream."""
     if not db_path().is_file():
@@ -97,6 +99,7 @@ def import_data(source):
     print('Datos importados; respaldo previo a migrar: /state/pre-migration.tar.gz')
 
 
+# Prepara el modelo de Ollama usado por la aplicación.
 def model():
     url = os.environ.get('OLLAMA_URL', 'http://ollama:11434')
     name = os.environ.get('QUIBAR_MODEL', 'qwen3:14b-q4_K_M')

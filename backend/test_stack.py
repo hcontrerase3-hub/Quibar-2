@@ -1,3 +1,4 @@
+# Cubre operaciones integradas de los módulos principales del backend.
 """Integración del stack: migración, moderación, sesiones y multimedia."""
 from contextlib import closing
 import io

@@ -1,3 +1,4 @@
+// Consulta y muestra el tiempo del circuito. La exploración puede seguir si el servicio no responde.
 import { useEffect, useState } from 'react';
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Snowflake, Sun, Wind } from 'lucide-react';
 

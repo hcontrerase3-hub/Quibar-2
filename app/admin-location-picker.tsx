@@ -1,3 +1,4 @@
+// Ofrece un selector cartográfico para revisar y elegir coordenadas de una ficha.
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";

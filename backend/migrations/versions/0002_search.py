@@ -1,3 +1,4 @@
+# Incorpora el soporte de búsqueda textual del catálogo.
 """Índice FTS5 sincronizado con las fichas del catálogo."""
 from alembic import op
 

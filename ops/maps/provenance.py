@@ -1,3 +1,4 @@
+# Registra el origen y la información de los insumos del mapa.
 """Keep provenance next to generated data; no private catalogue contents."""
 from datetime import datetime, timezone
 import argparse
