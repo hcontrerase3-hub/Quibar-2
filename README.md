@@ -95,7 +95,7 @@ Las fichas ficticias existentes no reciben coordenadas inventadas. Si falta mapa
 
 Pulsa **Modo explorador** en la barra superior del tótem. El recorrido propone diez misiones táctiles en **Kayak Las Aves**, **Parque La Herradura**, **Abejas sin Fronteras**, **Artesanía Nativa**, **Cabañas Rapa**, **Pastelería Dona Silvia**, **Copihues de Rucalhue**, **Turismo Rumbo Sur**, **Santo Café** y **Refugio Las Taguas**. Cada acierto suma un sello y muestra un dato del lugar. Puedes pedir una pista, elegir desde la lista o usar **Escuchar** si el navegador ofrece síntesis de voz.
 
-Las misiones usan fichas reales publicadas con coordenadas verificadas. Si en una instalación recién creada ves «Este lugar no está disponible ahora», carga y verifica las fichas antes de probar el recorrido. Las ocho fichas de demostración sirven para probar el catálogo inicial.
+Las misiones usan fichas reales publicadas. Las que tienen coordenadas verificadas aparecen en el mapa. Las que tienen ubicación por confirmar se juegan desde la lista. Si en una instalación recién creada ves «Este lugar no está disponible ahora», carga y verifica las fichas antes de probar el recorrido. Las ocho fichas de demostración sirven para probar el catálogo inicial.
 
 ## Catálogo y administración
 

@@ -68,13 +68,15 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
   const [showChoices, setShowChoices] = useState(false);
   const [feedback, setFeedback] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
-  // Solo participan lugares reales con ubicación publicada y coordenadas utilizables.
-  const available = catalog.places.filter(place => !place.demo && place.located &&
+  // Una ficha real puede jugarse desde la lista mientras se verifica su ubicación.
+  const choices = catalog.places.filter(place =>
+    !place.demo && missions.some(mission => mission.name === place.name));
+  const mapChoices = choices.filter(place => place.located &&
     Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
-  const choices = available.filter(place => missions.some(mission => mission.name === place.name));
   const mission = missions[step];
   const target = choices.find(place => place.name === mission?.name);
   const complete = step === missions.length;
+  const targetOnMap = mapChoices.some(place => place.key === target?.key);
 
   // Al cambiar de misión, mueve el foco al título y detiene la lectura anterior.
   useEffect(() => {
@@ -86,7 +88,7 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
   function discover(place: Place) {
     if (found || complete) return;
     if (place.key !== target?.key) {
-      setFeedback('¡Casi! Prueba otro marcador o toca Ver pista.');
+      setFeedback(targetOnMap ? '¡Casi! Prueba otro marcador o toca Ver pista.' : '¡Casi! Prueba otro lugar de la lista.');
       return;
     }
     setFound(true);
@@ -112,7 +114,9 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
 
   // La tarjeta muestra la pista, el dato descubierto o el cierre según el progreso.
   const message = complete ? `¡Encontraste los ${missions.length} lugares del circuito!` :
-    found ? mission.fact : target ? mission.clue : 'Este lugar no está disponible ahora. Puedes volver al mapa.';
+    found ? mission.fact : targetOnMap ? mission.clue : target
+      ? `Ubicación por confirmar. Busca ${mission.name} en la lista.`
+      : 'Este lugar no está disponible ahora. Puedes volver al mapa.';
 
   return <main className="quibar-explorer" data-mission={Math.min(step, missions.length - 1)} data-found={found}>
     <header>
@@ -121,10 +125,10 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
     </header>
     <section className="quibar-explorer-map" aria-label="Mapa de las misiones">
       <Suspense fallback={<p role="status">Preparando el mapa…</p>}>
-        <TerritoryMap catalog={catalog} places={choices} selected={found ? target?.key ?? null : null}
+        <TerritoryMap catalog={catalog} places={mapChoices} selected={found ? target?.key ?? null : null}
           route={null} suggested={EMPTY_KEYS} resetKey={step} view="circuit"
-          highlighted={!complete && showHint && target ? [target.key] : EMPTY_KEYS}
-          spotlight={!complete && (showHint || found) && target ? {key: target.key} : null}
+          highlighted={!complete && showHint && targetOnMap && target ? [target.key] : EMPTY_KEYS}
+          spotlight={!complete && (showHint || found) && targetOnMap && target ? {key: target.key} : null}
           onSelect={discover}/>
       </Suspense>
     </section>
@@ -152,13 +156,13 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
       <div className="quibar-explorer-actions">
         {'speechSynthesis' in window && <button type="button" onClick={() => listen(message)}><Volume2 aria-hidden="true" size={19}/> Escuchar</button>}
         {!found && !complete && target && <>
-          <button type="button" onClick={() => setShowHint(value => !value)}>{showHint ? 'Ocultar pista' : 'Ver pista'}</button>
-          <button type="button" onClick={() => setShowChoices(value => !value)} aria-expanded={showChoices}>Elegir de la lista</button>
+          {targetOnMap && <button type="button" onClick={() => setShowHint(value => !value)}>{showHint ? 'Ocultar pista' : 'Ver pista'}</button>}
+          {targetOnMap && <button type="button" onClick={() => setShowChoices(value => !value)} aria-expanded={showChoices}>Elegir de la lista</button>}
         </>}
         {found && <button type="button" className="quibar-explorer-primary" onClick={advance}>{step === missions.length - 1 ? 'Terminar' : 'Siguiente misión'}</button>}
         {complete && <button type="button" className="quibar-explorer-primary" onClick={onExit}>Volver al mapa</button>}
       </div>
-      {!found && !complete && showChoices && target && <ul>
+      {!found && !complete && (showChoices || !targetOnMap) && target && <ul>
         {choices.map(place => <li key={place.key}><button type="button" onClick={() => discover(place)}>{place.name}</button></li>)}
       </ul>}
       </div>
