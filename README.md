@@ -6,6 +6,13 @@ El stack sigue las guías 2.2 y 2.3: **React + Vite + TypeScript + Tailwind CSS*
 
 ## Iniciar con Docker (recomendado)
 
+Desde una carpeta donde quieras guardar el código, clona el repositorio con una cuenta que tenga acceso:
+
+```bash
+git clone https://github.com/hcontrerase3-hub/Quibar-2.git
+cd Quibar-2
+```
+
 Instala Docker Desktop en Windows/macOS o Docker Engine con Compose v2 en Linux. No necesitas instalar Node, Python ni Ollama en el equipo anfitrión.
 
 ```bash
@@ -31,6 +38,16 @@ La configuración se crea en `.quibar/production.env` o `.quibar/development.env
 Para administrar el entorno de desarrollo, antepone `--dev`: `./quibar --dev detener`, `./quibar --dev admin`, etc. `detener` nunca elimina volúmenes. Los respaldos se guardan en `backups/`, pausando temporalmente la API y la limpieza para mantener coherencia. Conserva la configuración por separado. La importación requiere detener previamente los servicios nativos y un destino vacío; no copia datos automáticamente al iniciar. Consulta [operación, migración y recuperación](docs/docker.md).
 
 El modo predeterminado ejecuta Ollama por CPU dentro de Docker. Para reutilizar Ollama instalado en el anfitrión, cambia `QUIBAR_OLLAMA_MODE=native` en la configuración correspondiente. Linux usa la red del anfitrión solo para el cliente de IA; macOS/Windows usan `host.docker.internal`. La API continúa entrando por el socket privado de Nginx. La aceleración GPU y el tiempo de respuesta deben medirse en el equipo final. También puedes configurar `QUIBAR_OLLAMA_MODE=remote`, `OLLAMA_URL=http://IP-TAILSCALE:11434` y un `QUIBAR_MODEL` ya instalado. Ese modo está disponible también para producción y para inferencia en el datacenter del cliente. Verifica y precarga el modelo sin descargarlo; requiere acceso al servidor por la red privada.
+
+### Instalación local ya configurada en Mac
+
+El lanzador del repositorio usa el puerto 8000 de forma predeterminada. La instalación de prueba que ya tiene el proyecto Compose `quibar-local` abre en el [puerto 8020](http://127.0.0.1:8020/) y usa Ollama en macOS con `qwen3:4b`. Desde la carpeta de esa instalación se puede comprobar su estado con:
+
+```bash
+QUIBAR_PORT=8020 docker compose --project-name quibar-local --env-file .quibar/production.env ps
+```
+
+Al actualizar esa instalación, conserva el nombre del proyecto Compose para seguir usando su volumen con el catálogo, las fotos y el mapa.
 
 ## Preparar el entorno nativo (alternativa)
 
@@ -74,6 +91,12 @@ Si aún no tienes esos archivos, `ops/maps/prepare.sh` los prepara en Linux con 
 
 Las fichas ficticias existentes no reciben coordenadas inventadas. Si falta mapa, origen o grafo, la interfaz lo informa y mantiene la consulta de lugares. Consulta [preparación del circuito, voz y pruebas](docs/map-circuit.md).
 
+## Modo explorador
+
+Pulsa **Modo explorador** en la barra superior del tótem. El recorrido propone tres misiones táctiles: encontrar **Kayak Las Aves**, ubicar el restaurante **Parque La Herradura** y descubrir **Abejas sin Fronteras**. Cada acierto suma un sello y muestra un dato del lugar. Puedes pedir una pista, elegir desde la lista o usar **Escuchar** si el navegador ofrece síntesis de voz.
+
+Las misiones usan fichas reales publicadas con coordenadas verificadas. Si en una instalación recién creada ves «Este lugar no está disponible ahora», carga y verifica las fichas antes de probar el recorrido. Las ocho fichas de demostración sirven para probar el catálogo inicial.
+
 ## Catálogo y administración
 
 - Un **Administrador** crea usuarios y aprueba, edita o suspende fichas. Un **Operador Territorial** prepara fichas y fotografías para revisión; sus cambios se guardan pendientes. Solo los registros aprobados de rubros activos son públicos y elegibles para Quíbar.
@@ -105,7 +128,7 @@ Las fichas con coordenadas muestran ubicación y QR de ruta. Un QR separado perm
 
 FastAPI recupera como máximo tres fichas aprobadas mediante búsqueda normalizada y ranking FTS5. Envía su contenido a Ollama; valida IDs, nombres y datos numéricos de la respuesta. Si la consulta no tiene coincidencias, evita la generación abierta. Si el modelo falla o supera el plazo configurado, devuelve una respuesta básica con datos del catálogo.
 
-El plazo recomendado es de seis segundos (`QUIBAR_MODEL_TIMEOUT`); la interfaz limita la espera a doce segundos. `QUIBAR_MODEL_KEEP_ALIVE=-1` mantiene el modelo cargado en el equipo dedicado. La validación reduce invenciones, pero **no demuestra una tasa de alucinación cero**. El requisito de respuesta inferior a cinco segundos debe medirse con Qwen 3 y el hardware final; no está garantizado por el código.
+El plazo recomendado es de seis segundos (`QUIBAR_MODEL_TIMEOUT`); la interfaz del mapa limita la espera del chat a 25 segundos. `QUIBAR_MODEL_KEEP_ALIVE=-1` mantiene el modelo cargado en el equipo dedicado. La validación reduce invenciones, pero **no demuestra una tasa de alucinación cero**. El requisito de respuesta inferior a cinco segundos debe medirse con Qwen 3 y el hardware final; no está garantizado por el código.
 
 ## Comprobaciones
 
@@ -118,10 +141,10 @@ curl -s -X POST http://127.0.0.1:8000/api/quibar/chat \
   -H 'Content-Type: application/json' -d '{"query":"Un café en Quilaco"}'
 ```
 
-Las pruebas usan bases temporales y transportes de IA simulados; no modifican el catálogo local ni necesitan Ollama. GitHub Actions ejecuta ambas suites y compila la SPA. Para mantenimiento están disponibles `backend.cli reset-password`, `backup`, `import-map` y `prune`.
+Las pruebas usan bases temporales y transportes de IA simulados; no modifican el catálogo local ni necesitan Ollama. El flujo **Comprobar Quibar** de GitHub Actions se inicia manualmente y ejecuta ambas suites y la compilación de la SPA. Para mantenimiento están disponibles `backend.cli reset-password`, `backup`, `import-map` y `prune`.
 
 ## Despliegue y evidencia académica
 
 Consulta [la instalación en Ubuntu y el modo kiosco](docs/deployment.md) y [la correspondencia con las guías y pruebas pendientes](docs/implementation-status.md). Los scripts preparan systemd, Chromium/Openbox y retención de datos. La administración remota se realiza por Tailscale Serve y ACL privadas; la API escucha únicamente en loopback.
 
-Los archivos persistentes (`*.sqlite3*`, medios, cartografía), las credenciales y los entornos locales están excluidos de Git. Las fotografías de comercios suspendidos también quedan fuera del acceso público.
+Las bases de ejecución, los medios cargados por el panel, la cartografía generada, las credenciales y los entornos locales están excluidos de Git. El repositorio incluye los insumos de importación de Angostura en `data/`. Las fotografías de comercios suspendidos también quedan fuera del acceso público.
