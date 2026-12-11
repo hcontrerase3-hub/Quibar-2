@@ -24,14 +24,18 @@
 .quibar-explorer[data-mission="3"]{--adventure:#614483;--adventure-tint:#f0e5ff;}
 .quibar-explorer[data-mission="4"]{--adventure:#276d63;--adventure-tint:#d7f6ee;}
 .quibar-explorer[data-mission="5"]{--adventure:#8c3b59;--adventure-tint:#ffe3ed;}
+.quibar-explorer[data-mission="6"]{--adventure:#8a294e;--adventure-tint:#ffe4ee;}
+.quibar-explorer[data-mission="7"]{--adventure:#235781;--adventure-tint:#e0efff;}
+.quibar-explorer[data-mission="8"]{--adventure:#754626;--adventure-tint:#ffead8;}
+.quibar-explorer[data-mission="9"]{--adventure:#465823;--adventure-tint:#edf4d4;}
 .quibar-explorer>header{border-color:var(--adventure);background:var(--adventure-tint);}
 .quibar-explorer aside{background:#edf6f3;padding:16px;}
 .quibar-adventure-card{padding:16px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #16342920;}
 .quibar-adventure-hero{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;min-height:116px;border-radius:18px;background:var(--adventure-tint);overflow:hidden;}
 .quibar-explorer .quibar-adventure-hero img{width:92px;height:112px;object-fit:contain;}
 .quibar-adventure-hero span{font-size:3.2rem;}
-.quibar-adventure-stamps{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px;padding:0;list-style:none;}
-.quibar-adventure-stamps li{display:grid;place-items:center;width:45px;height:45px;border:2px solid #c6dcd3;border-radius:50%;background:#f6fbf8;font-size:1.35rem;}
+.quibar-adventure-stamps{display:grid;grid-template-columns:repeat(5,minmax(0,45px));gap:8px;margin:14px 0 8px;padding:0;list-style:none;}
+.quibar-adventure-stamps li{display:grid;place-items:center;width:100%;aspect-ratio:1;border:2px solid #c6dcd3;border-radius:50%;background:#f6fbf8;font-size:1.35rem;}
 .quibar-adventure-stamps li[aria-current="step"]{border-color:var(--adventure);background:var(--adventure-tint);}
 .quibar-adventure-stamps li[data-done="true"]{background:#136442;color:#fff;border-color:#136442;font-weight:800;}
 .quibar-explorer h1{font-weight:800;color:var(--adventure);font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.12;}

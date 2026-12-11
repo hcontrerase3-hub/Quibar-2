@@ -38,6 +38,26 @@ const missions = [
     clue: '¿Dónde encontrarías algo dulce? Busca Pastelería Dona Silvia.',
     fact: 'Pastelería Dona Silvia prepara productos dulces en Santa Bárbara.',
   },
+  {
+    name: 'Copihues de Rucalhue', title: 'Artesanía en Quilaco', icon: '🌺',
+    clue: '¿Qué emprendimiento lleva el nombre de una flor? Busca Copihues de Rucalhue.',
+    fact: 'Copihues de Rucalhue es un emprendimiento de artesanía en Quilaco.',
+  },
+  {
+    name: 'Turismo Rumbo Sur', title: 'Una excursión guiada', icon: '🧭',
+    clue: '¿Quién nos puede guiar en una excursión? Toca Turismo Rumbo Sur.',
+    fact: 'Turismo Rumbo Sur organiza excursiones con guías locales.',
+  },
+  {
+    name: 'Santo Café', title: 'Una pausa dulce', icon: '🍪',
+    clue: 'Busca Santo Café. Es un lugar donde puedes encontrar algo dulce.',
+    fact: 'Santo Café ofrece café de grano y dulces en Santa Bárbara.',
+  },
+  {
+    name: 'Refugio Las Taguas', title: 'Descanso en familia', icon: '🛖',
+    clue: 'Si quisieras pasar la noche en el circuito, podrías buscar Refugio Las Taguas.',
+    fact: 'Refugio Las Taguas ofrece alojamiento en Santa Bárbara.',
+  },
 ];
 
 export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExit: () => void}) {
