@@ -2,8 +2,8 @@
   "source": "https://angosturadelbiobio.cl/?page_id=652",
   "fetched_at": "2026-12-01T22:33:03.263525+00:00",
   "count": 62,
-  "located_count": 32,
-  "unlocated_count": 30,
+  "located_count": 33,
+  "unlocated_count": 29,
   "photos_downloaded": 63,
   "entries": [
     {
@@ -215,11 +215,11 @@
       "whatsapp": "+56940655254",
       "keywords": "copihues de rucalhue productos artesanales artesanía quilaco quilaco vaitea, parcela 9. comuna de quilaco.",
       "visual": "craft",
-      "latitude": null,
-      "longitude": null,
-      "location_source": "",
-      "location_verified": false,
-      "gmaps_resolved": "https://www.google.es/maps/place/Santa+B%C3%A1rbara,+B%C3%ADo+B%C3%ADo/@-37.6651194,-72.0395846,14z/data=!3m1!4b1!4m5!3m4!1s0x966b8bc36dbb43f5:0xf746c6da54a9b43e!8m2!3d-37.6643902!4d-72.0245951?shorturl=1",
+      "latitude": -37.7053686,
+      "longitude": -71.9308907,
+      "location_source": "Google Maps · Vivero Copihues de Rucalhue",
+      "location_verified": true,
+      "gmaps_resolved": "https://www.google.com/maps/place/Vivero+Copihues+de+Rucalhue/@-37.7053686,-71.9308907,17z/data=!3m1!4b1!4m6!3m5!1s0x966c71001a5f66bb:0x6047940c388fad99!8m2!3d-37.7053686!4d-71.9308907!16s%2Fg%2F11nprpm5q2",
       "photo_filename": "angostura-15243-copihues-de-rucalhue.webp"
     },
     {
