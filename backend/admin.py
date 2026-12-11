@@ -40,6 +40,7 @@ class Login(BaseModel):
     password: str = Field(min_length=1, max_length=256)
 
 
+# El inicio de sesión entrega al panel una sesión autenticada mediante cookie.
 @router.post("/session")
 def login(data: Login, request: Request, response: Response):
     check_network(request)
@@ -126,6 +127,7 @@ def find_business(db, public_id):
     return row
 
 
+# Actualiza los atributos editables de una ficha respetando el rol del operador.
 def apply_data(db, row, data, user):
     if data.status == "Aprobado" and user["role"] != "Administrador":
         raise HTTPException(403, "Solo un administrador puede aprobar fichas")

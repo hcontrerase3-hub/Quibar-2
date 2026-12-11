@@ -1,3 +1,4 @@
+# Compila la interfaz Vite en una etapa separada.
 FROM node:22-bookworm-slim AS frontend
 WORKDIR /src
 COPY package.json package-lock.json ./
@@ -9,6 +10,7 @@ COPY public public
 COPY vendor vendor
 RUN npm run build
 
+# Empaqueta FastAPI y los archivos estáticos generados en la etapa anterior.
 FROM python:3.12-slim-trixie AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app

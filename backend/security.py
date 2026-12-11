@@ -26,6 +26,7 @@ def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+# Comprueba el origen de red de las peticiones administrativas.
 def check_network(request: Request):
     host = request.client.host if request.client else ""
     try:
@@ -38,6 +39,7 @@ def check_network(request: Request):
     raise HTTPException(403, "Administración disponible solo en este equipo o por la red privada.")
 
 
+# Comprueba el origen de la solicitud para operaciones del panel.
 def same_origin(request: Request):
     origin = request.headers.get("origin")
     if origin and origin != f"{request.url.scheme}://{request.url.netloc}":
@@ -59,6 +61,7 @@ def throttle_login(request: Request):
         attempts.append(now)
 
 
+# Resuelve la sesión actual antes de permitir acceso a un recurso protegido.
 def identity(request: Request):
     check_network(request)
     token = request.cookies.get(COOKIE, "")

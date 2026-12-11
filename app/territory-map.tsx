@@ -21,11 +21,13 @@ export default function TerritoryMap({catalog, places, selected, route, suggeste
   useEffect(() => {
     if (!container.current) return;
     const controller = new AbortController();
+    // Inicializa Leaflet y mantiene las referencias a las capas entre renderizados de React.
     const current = L.map(container.current, {zoomControl:false, attributionControl:true, scrollWheelZoom:true});
     map.current = current; layer.current = L.layerGroup().addTo(current);
     L.control.zoom({position:'bottomleft'}).addTo(current);
     current.fitBounds([[catalog.bounds[1],catalog.bounds[0]],[catalog.bounds[3],catalog.bounds[2]]],{padding:[28,28]});
     const change = () => setRevision(n=>n+1); current.on('zoomend',change);
+    // Consulta si están instaladas las teselas locales y los niveles de zoom disponibles.
     fetch('/api/quibar/map',{signal:controller.signal,cache:'no-store'}).then(async response => {
       if (!response.ok) throw Error(); const info = await response.json();
       if (!info.available) { setMessage('El mapa local aún no está instalado. Puedes consultar los lugares de la lista.'); return; }
@@ -48,6 +50,7 @@ export default function TerritoryMap({catalog, places, selected, route, suggeste
   useEffect(() => {
     const current=map.current, markers=layer.current;if(!current||!markers)return;
     markers.clearLayers();
+    // Deja fuera de la agrupación los puntos seleccionados, sugeridos o usados por la ruta.
     const pinned = new Set([selected, spotlight?.key, ...highlighted, previewRoute?.candidate_stop_key, previewRoute?.destination_key, ...suggested,...(route?.stops.map(p=>p.key)??[]), route?.destination.key]);
     const groups: {point:L.Point; items:Place[]}[]=[];
     for(const place of places.filter(p=>p.located&&p.latitude!=null&&p.longitude!=null)){
@@ -74,6 +77,7 @@ export default function TerritoryMap({catalog, places, selected, route, suggeste
           const bounds=L.latLngBounds(group.items.map(p=>[p.latitude!,p.longitude!]));
           const span=bounds.getNorthEast().distanceTo(bounds.getSouthWest());
           const atMax=current.getZoom()>=Math.min(current.getMaxZoom(),18);
+          // Acerca los puntos separados y ofrece una lista cuando comparten prácticamente la misma ubicación.
           if(span>20&&!atMax){
             current.fitBounds(bounds,{padding:[64,64],maxZoom:Math.min(current.getZoom()+3,current.getMaxZoom())});
           }else{

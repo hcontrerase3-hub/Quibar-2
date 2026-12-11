@@ -6,6 +6,7 @@ import './explorer-mode.css';
 const TerritoryMap = lazy(() => import('./territory-map'));
 const EMPTY_KEYS: string[] = [];
 
+// Cada misión vincula una pista y un dato educativo con el nombre de un lugar del catálogo.
 const missions = [
   {
     name: 'Kayak Las Aves', title: '¡Al agua!', icon: '🚣',
@@ -25,12 +26,14 @@ const missions = [
 ];
 
 export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExit: () => void}) {
+  // El progreso vive en esta pantalla y vuelve a cero al salir y entrar de nuevo.
   const [step, setStep] = useState(0);
   const [found, setFound] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [showChoices, setShowChoices] = useState(false);
   const [feedback, setFeedback] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
+  // Solo participan lugares reales con ubicación publicada y coordenadas utilizables.
   const available = catalog.places.filter(place => !place.demo && place.located &&
     Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
   const choices = available.filter(place => missions.some(mission => mission.name === place.name));
@@ -38,11 +41,13 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
   const target = choices.find(place => place.name === mission?.name);
   const complete = step === missions.length;
 
+  // Al cambiar de misión, mueve el foco al título y detiene la lectura anterior.
   useEffect(() => {
     heading.current?.focus();
     return () => window.speechSynthesis?.cancel();
   }, [step]);
 
+  // Los marcadores y la lista alternativa llaman a la misma validación.
   function discover(place: Place) {
     if (found || complete) return;
     if (place.key !== target?.key) {
@@ -53,6 +58,7 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
     setFeedback('');
   }
 
+  // Limpia las ayudas de la misión anterior antes de pasar a la siguiente.
   function advance() {
     setFound(false);
     setShowHint(false);
@@ -61,6 +67,7 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
     setStep(step + 1);
   }
 
+  // La lectura usa la síntesis de voz del navegador del tótem.
   function listen(text: string) {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -68,6 +75,7 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
     window.speechSynthesis.speak(utterance);
   }
 
+  // La tarjeta muestra la pista, el dato descubierto o el cierre según el progreso.
   const message = complete ? '¡Encontraste los tres lugares del circuito!' :
     found ? mission.fact : target ? mission.clue : 'Este lugar no está disponible ahora. Puedes volver al mapa.';
 

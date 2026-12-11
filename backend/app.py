@@ -158,6 +158,7 @@ def valid_reply(reply: object, selected: list[dict], intent: str, rows: list[dic
     return True
 
 
+# Envía a Ollama la consulta y las fichas seleccionadas como contexto.
 async def generate_with_model(request: ChatRequest, candidates: list[dict], intent: str) -> tuple[list[dict], str]:
     """El modelo elige IDs aprobados y redacta usando únicamente sus fichas."""
     allowed = {row["id"]: row for row in candidates}
@@ -971,6 +972,7 @@ async def _handle_circuit_chat(request: ChatRequest, start: float) -> ChatRespon
     )
 
 
+# El chat distingue el modo circuito del flujo general de consulta de comercios.
 @app.post("/api/quibar/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest) -> ChatResponse:
     start = time.monotonic()
@@ -994,6 +996,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
         return ChatResponse(reply=compose([], "recommend", unknown=True), matches=[], mode="basico",
                             elapsed_ms=int((time.monotonic() - start) * 1000))
 
+    # Prepara una respuesta básica antes de llamar al modelo para poder responder si hay un fallo.
     mode: Literal["ia_local", "basico"] = "basico"
     intent = "greeting" if greeting else intent_of(request.query)
     selected = candidates

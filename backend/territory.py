@@ -28,6 +28,7 @@ def interest_dict(row):
             'latitude', 'longitude', 'access', 'hours', 'source', 'access_verified', 'status', 'demo')}
 
 
+# Combina comercios y atractivos publicados. Solo expone coordenadas verificadas dentro del circuito.
 def public_places():
     places = []
     for row in approved():
@@ -50,6 +51,7 @@ def public_places():
     return sorted(places, key=lambda p: (p['sector'], p['name']))
 
 
+# Expone el origen de ruta cuando la ubicación del tótem está verificada.
 def station():
     with session() as db:
         row = db.get(Totem, 1)

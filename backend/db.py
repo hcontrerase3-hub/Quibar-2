@@ -40,6 +40,7 @@ def engine():
     return _engine(str(db_path()))
 
 
+# Prepara la base y aplica las migraciones antes de atender solicitudes.
 def initialize() -> None:
     path = db_path()
     with _lock:
@@ -59,6 +60,7 @@ def session():
     return Session(engine())
 
 
+# Convierte una ficha de la base al formato de la API y agrega campos internos si se solicita.
 def serialize(row: Comercio, private=False) -> dict:
     result = {
         "id": row.public_id, "name": row.nombre_fantasia, "category": row.rubro.nombre,
@@ -90,6 +92,7 @@ def lookups(db):
             "categories": [r.nombre for r in db.scalars(select(Rubro).where(Rubro.activo.is_(True)).order_by(Rubro.nombre))]}
 
 
+# Obtiene puntuaciones de búsqueda textual para el ordenamiento de candidatos.
 def text_ranking(query: str, prefix: str = "") -> dict[str, float]:
     """FTS5 aporta ranking; los filtros de aprobación se vuelven a aplicar aquí."""
     import re

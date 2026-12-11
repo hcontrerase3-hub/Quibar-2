@@ -56,6 +56,7 @@ def _safe_route_telemetry(event_type: str, **kwargs):
         pass
 
 
+# Comprueba el origen y que el destino y las paradas sigan disponibles para enrutamiento.
 def context(data):
     origin = station()
     if not origin['configured']:
@@ -91,6 +92,7 @@ def decode_shape(encoded):
     return coordinates
 
 
+# Consulta a Valhalla y transforma su respuesta al formato que dibuja el mapa.
 def road_route(points, profile):
     url = os.environ.get('QUIBAR_ROUTING_URL', 'http://routing:8002').rstrip('/')
     source = Path(os.environ.get('QUIBAR_ROUTING_DIR', '/state/routing')) / 'region.osm.pbf'
@@ -316,6 +318,7 @@ def recommend(data):
     return base, targets[-1], [p for p in selected if p['place']['key'] in current]
 
 
+# Evalúa qué lugares pueden agregarse al recorrido como paradas sugeridas.
 def evaluate_detour_candidates(
     destination_key: str,
     profile: Literal['walking', 'driving'],
@@ -538,6 +541,7 @@ class SpeechRequest(BaseModel):
     session_key: str | None = Field(default=None, max_length=80)
 
 
+# Recupera la narración autorizada y solicita la síntesis de audio al servicio de voz.
 @router.post('/routes/speech')
 @limited
 def speech(data: SpeechRequest):

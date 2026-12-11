@@ -1,3 +1,4 @@
+# Configuración compartida entre servicios que usan la imagen de Quíbar.
 x-app: &app
   image: ${QUIBAR_IMAGE:-quibar-app:local}
   environment: &environment
@@ -54,6 +55,7 @@ services:
     restart: unless-stopped
     depends_on:
       app: {condition: service_healthy}
+  # Valhalla calcula los recorridos usando los datos viales del volumen de estado.
   routing:
     image: ghcr.io/valhalla/valhalla-scripted@sha256:eaad372b8ef31e3e4592c442875aeb1375fbf5aeaa0d259b469e3b46583ab10d
     profiles: [territory]
@@ -69,6 +71,7 @@ services:
       build_admins: 'True'
       use_default_speeds_config: 'False'
     restart: unless-stopped
+  # Piper convierte narraciones en audio y conserva su modelo en el volumen de voces.
   speech:
     profiles: [territory]
     build:
@@ -77,6 +80,7 @@ services:
     volumes: [voices:/models]
     restart: unless-stopped
     security_opt: [no-new-privileges:true]
+  # Servicio opcional para ejecutar el modelo dentro de Docker.
   ollama:
     image: ollama/ollama:0.18.0
     profiles: [ollama]
@@ -98,6 +102,7 @@ networks:
       config:
         - subnet: ${QUIBAR_SUBNET:-}
 
+# Conserva datos, modelos y recursos compartidos al reemplazar contenedores.
 volumes:
   state:
   socket:

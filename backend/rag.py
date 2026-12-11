@@ -259,6 +259,7 @@ def _token_matches(token: str, haystack: str) -> bool:
     return _token_match_strength(token, haystack) > 0
 
 
+# Ordena candidatos usando señales del texto y los filtros o el contexto del visitante.
 def retrieve(
     query: str,
     rows: list[dict],
@@ -411,6 +412,7 @@ def retrieve_with_fallback(
     return relaxed, bool(relaxed)
 
 
+# Reúne los datos que el asistente necesita para responder sobre lugares o paradas.
 def build_rag_context(
     query: str,
     rows: list[dict],
