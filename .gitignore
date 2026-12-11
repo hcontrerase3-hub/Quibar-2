@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+*.mbtiles
+backend/media/
+dist/
+.next/
+*.tsbuildinfo
+.quibar/
+backups/
+
+.impeccable/review/
+
+*.osm.pbf
+data/routing/
+docs/Manual de marca Colbún (1) (1).pdf
+docs/recursos-marca-colbun/
+analytics/tmp_load/
+analytics/salidas/

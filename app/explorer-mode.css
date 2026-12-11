@@ -1,0 +1,40 @@
+.quibar-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,360px);grid-template-rows:auto minmax(0,1fr);height:100dvh;background:#edf7f2;color:#152f2b;}
+.quibar-explorer>header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#fff;border-bottom:3px solid #157663;}
+.quibar-explorer>header strong,.quibar-explorer button{display:inline-flex;align-items:center;gap:8px;}
+.quibar-explorer-mascot{height:48px;width:48px;object-fit:contain;}
+.quibar-explorer-map{position:relative;min-height:0;}
+.quibar-explorer-map .territory-map-shell{position:absolute;inset:0;}
+.quibar-explorer aside{padding:20px;overflow:auto;background:#fff;}
+.quibar-explorer aside img{width:100%;max-height:150px;object-fit:cover;border-radius:14px;}
+.quibar-explorer h1{font-size:1.6rem;margin:8px 0 12px;}
+.quibar-explorer p{line-height:1.45;margin:8px 0 14px;}
+.quibar-explorer-progress{font-weight:700;color:#11624f;}
+.quibar-explorer-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.quibar-explorer button{min-height:48px;padding:8px 14px;border:1px solid #247565;border-radius:12px;background:#f1faf5;color:#143e34;font-weight:650;cursor:pointer;}
+.quibar-explorer button:focus-visible{outline:3px solid #1e65b6;outline-offset:3px;}
+.quibar-explorer button.quibar-explorer-primary{background:#11624f;color:#fff;}
+.quibar-explorer ul{list-style:none;padding:0;display:grid;gap:8px;}
+@media(max-width:680px){.quibar-explorer{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,1fr) minmax(0,42dvh);}.quibar-explorer aside{padding:12px;}}
+
+/* Estilos exclusivos del modo explorador. */
+.quibar-explorer{--adventure:#086c8c;--adventure-tint:#d9f5ff;grid-template-columns:minmax(0,1fr) minmax(300px,390px);}
+.quibar-explorer[data-mission="1"]{--adventure:#286540;--adventure-tint:#dff5d7;}
+.quibar-explorer[data-mission="2"]{--adventure:#805000;--adventure-tint:#ffefb1;}
+.quibar-explorer>header{border-color:var(--adventure);background:var(--adventure-tint);}
+.quibar-explorer aside{background:#edf6f3;padding:16px;}
+.quibar-adventure-card{padding:16px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #16342920;}
+.quibar-adventure-hero{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;min-height:116px;border-radius:18px;background:var(--adventure-tint);overflow:hidden;}
+.quibar-explorer .quibar-adventure-hero img{width:92px;height:112px;object-fit:contain;}
+.quibar-adventure-hero span{font-size:3.2rem;}
+.quibar-adventure-stamps{display:flex;gap:10px;margin:14px 0 8px;padding:0;list-style:none;}
+.quibar-adventure-stamps li{display:grid;place-items:center;width:45px;height:45px;border:2px solid #c6dcd3;border-radius:50%;background:#f6fbf8;font-size:1.35rem;}
+.quibar-adventure-stamps li[aria-current="step"]{border-color:var(--adventure);background:var(--adventure-tint);}
+.quibar-adventure-stamps li[data-done="true"]{background:#136442;color:#fff;border-color:#136442;font-weight:800;}
+.quibar-explorer h1{font-weight:800;color:var(--adventure);font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.12;}
+.quibar-explorer .quibar-discovery-name{font-weight:750;}
+.quibar-explorer .quibar-explorer-actions button{min-height:52px;}
+.quibar-explorer button.quibar-explorer-primary{background:var(--adventure);color:#fff;}
+.quibar-explorer .place-marker.spotlight{outline:4px solid #ffb51e;box-shadow:0 0 0 9px #ffdf77aa;}
+@media(prefers-reduced-motion:no-preference){.quibar-explorer .place-marker.spotlight{animation:quibar-adventure-hint 1.4s ease-in-out 3;}}
+@keyframes quibar-adventure-hint{50%{box-shadow:0 0 0 15px #ffdf7755;}}
+@media(max-width:680px){.quibar-explorer{grid-template-columns:1fr;grid-template-rows:auto minmax(200px,1fr) minmax(0,43dvh);}.quibar-explorer aside,.quibar-adventure-card{padding:10px;}.quibar-adventure-hero{min-height:68px;}.quibar-explorer .quibar-adventure-hero img{height:66px;width:64px;}}

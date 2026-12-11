@@ -1,0 +1,124 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Volume2 } from 'lucide-react';
+import type { Catalog, Place } from './map-types';
+import './explorer-mode.css';
+
+const TerritoryMap = lazy(() => import('./territory-map'));
+const EMPTY_KEYS: string[] = [];
+
+const missions = [
+  {
+    name: 'Kayak Las Aves', title: '¡Al agua!', icon: '🚣',
+    clue: '¿Dónde podemos remar? Toca el marcador de Kayak Las Aves.',
+    fact: 'En el mapa, el azul te ayuda a reconocer el agua. Busca el río Biobío.',
+  },
+  {
+    name: 'Parque La Herradura', title: 'Entre árboles', icon: '🌳',
+    clue: '¡Vamos al parque! Toca el marcador de La Herradura.',
+    fact: 'Acercar el mapa te permite ver más detalles del lugar y de los caminos que lo rodean.',
+  },
+  {
+    name: 'Abejas sin Fronteras', title: 'El secreto de la miel', icon: '🐝',
+    clue: '¿Dónde encontramos miel? Busca Abejas sin Fronteras.',
+    fact: 'Este emprendimiento de Santa Bárbara ofrece miel y elabora velas con cera de abeja.',
+  },
+];
+
+export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExit: () => void}) {
+  const [step, setStep] = useState(0);
+  const [found, setFound] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [showChoices, setShowChoices] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const heading = useRef<HTMLHeadingElement>(null);
+  const available = catalog.places.filter(place => !place.demo && place.located &&
+    Number.isFinite(place.latitude) && Number.isFinite(place.longitude));
+  const choices = available.filter(place => missions.some(mission => mission.name === place.name));
+  const mission = missions[step];
+  const target = choices.find(place => place.name === mission?.name);
+  const complete = step === missions.length;
+
+  useEffect(() => {
+    heading.current?.focus();
+    return () => window.speechSynthesis?.cancel();
+  }, [step]);
+
+  function discover(place: Place) {
+    if (found || complete) return;
+    if (place.key !== target?.key) {
+      setFeedback('¡Casi! Prueba otro marcador o toca Ver pista.');
+      return;
+    }
+    setFound(true);
+    setFeedback('');
+  }
+
+  function advance() {
+    setFound(false);
+    setShowHint(false);
+    setShowChoices(false);
+    setFeedback('');
+    setStep(step + 1);
+  }
+
+  function listen(text: string) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'es-CL';
+    window.speechSynthesis.speak(utterance);
+  }
+
+  const message = complete ? '¡Encontraste los tres lugares del circuito!' :
+    found ? mission.fact : target ? mission.clue : 'Este lugar no está disponible ahora. Puedes volver al mapa.';
+
+  return <main className="quibar-explorer" data-mission={Math.min(step, 2)} data-found={found}>
+    <header>
+      <strong><img className="quibar-explorer-mascot" src="/quibar/idle.png" alt=""/> Explora con Quíbar</strong>
+      <button type="button" onClick={onExit}><ArrowLeft aria-hidden="true" size={19}/> Volver al mapa</button>
+    </header>
+    <section className="quibar-explorer-map" aria-label="Mapa de las misiones">
+      <Suspense fallback={<p role="status">Preparando el mapa…</p>}>
+        <TerritoryMap catalog={catalog} places={choices} selected={found ? target?.key ?? null : null}
+          route={null} suggested={EMPTY_KEYS} resetKey={step} view="circuit"
+          highlighted={!complete && showHint && target ? [target.key] : EMPTY_KEYS}
+          spotlight={!complete && (showHint || found) && target ? {key: target.key} : null}
+          onSelect={discover}/>
+      </Suspense>
+    </section>
+    <aside aria-label="Misión de Quíbar">
+      <div className="quibar-adventure-card">
+        <div className="quibar-adventure-hero">
+          <img src="/quibar/idle.png" alt="" />
+          <span aria-hidden="true">{complete ? '🏆' : mission.icon}</span>
+        </div>
+        <ol className="quibar-adventure-stamps" aria-label="Progreso de las misiones">
+          {missions.map((item, index) => {
+            const done = index < step + Number(found);
+            return <li key={item.name} data-done={done} aria-current={!found && index === step ? 'step' : undefined}>
+              <span aria-hidden="true">{done ? '✓' : item.icon}</span>
+              <span className="sr-only">{item.title}{done ? ' completada' : ''}</span>
+            </li>;
+          })}
+        </ol>
+      <p className="quibar-explorer-progress">{step + Number(found)} de {missions.length} lugares descubiertos</p>
+      <h1 ref={heading} tabIndex={-1}>{complete ? '¡Misión cumplida!' : found ? '¡Lo encontraste!' : mission.title}</h1>
+      {found && target && <p className="quibar-discovery-name">{target.name}</p>}
+      {found && target?.photos[0] && <img src={target.photos[0].url} alt={target.photos[0].alt || target.name}/>}
+      <p aria-live="polite">{message}</p>
+      {feedback && <p role="status">{feedback}</p>}
+      <div className="quibar-explorer-actions">
+        {'speechSynthesis' in window && <button type="button" onClick={() => listen(message)}><Volume2 aria-hidden="true" size={19}/> Escuchar</button>}
+        {!found && !complete && target && <>
+          <button type="button" onClick={() => setShowHint(value => !value)}>{showHint ? 'Ocultar pista' : 'Ver pista'}</button>
+          <button type="button" onClick={() => setShowChoices(value => !value)} aria-expanded={showChoices}>Elegir de la lista</button>
+        </>}
+        {found && <button type="button" className="quibar-explorer-primary" onClick={advance}>{step === missions.length - 1 ? 'Terminar' : 'Siguiente misión'}</button>}
+        {complete && <button type="button" className="quibar-explorer-primary" onClick={onExit}>Volver al mapa</button>}
+      </div>
+      {!found && !complete && showChoices && target && <ul>
+        {choices.map(place => <li key={place.key}><button type="button" onClick={() => discover(place)}>{place.name}</button></li>)}
+      </ul>}
+      </div>
+    </aside>
+  </main>;
+}
