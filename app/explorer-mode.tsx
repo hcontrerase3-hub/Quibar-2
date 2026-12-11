@@ -14,9 +14,9 @@ const missions = [
     fact: 'En el mapa, el azul te ayuda a reconocer el agua. Busca el río Biobío.',
   },
   {
-    name: 'Parque La Herradura', title: 'Entre árboles', icon: '🌳',
-    clue: '¡Vamos al parque! Toca el marcador de La Herradura.',
-    fact: 'Acercar el mapa te permite ver más detalles del lugar y de los caminos que lo rodean.',
+    name: 'Parque La Herradura', title: '¡Hora de comer!', icon: '🍽️',
+    clue: '¿Dónde podemos comer? Toca el marcador de Parque La Herradura.',
+    fact: 'Parque La Herradura es un restaurante en el sector La Herradura, en Santa Bárbara.',
   },
   {
     name: 'Abejas sin Fronteras', title: 'El secreto de la miel', icon: '🐝',
