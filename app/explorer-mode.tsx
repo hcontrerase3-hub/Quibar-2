@@ -23,6 +23,21 @@ const missions = [
     clue: '¿Dónde encontramos miel? Busca Abejas sin Fronteras.',
     fact: 'Este emprendimiento de Santa Bárbara ofrece miel y elabora velas con cera de abeja.',
   },
+  {
+    name: 'Artesanía Nativa', title: 'Manos que crean', icon: '🎨',
+    clue: 'Encuentra Artesanía Nativa. ¿Dónde se crean o restauran piezas?',
+    fact: 'En Artesanía Nativa elaboran artículos con materiales rústicos y restauran piezas.',
+  },
+  {
+    name: 'Cabañas Rapa', title: 'Un lugar para descansar', icon: '🏡',
+    clue: '¿Dónde podríamos alojarnos? Busca el marcador de Cabañas Rapa.',
+    fact: 'Cabañas Rapa ofrece alojamiento para descansar y disfrutar de la naturaleza.',
+  },
+  {
+    name: 'Pastelería Dona Silvia', title: 'Una parada dulce', icon: '🧁',
+    clue: '¿Dónde encontrarías algo dulce? Busca Pastelería Dona Silvia.',
+    fact: 'Pastelería Dona Silvia prepara productos dulces en Santa Bárbara.',
+  },
 ];
 
 export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExit: () => void}) {
@@ -76,10 +91,10 @@ export default function ExplorerMode({catalog, onExit}: {catalog: Catalog; onExi
   }
 
   // La tarjeta muestra la pista, el dato descubierto o el cierre según el progreso.
-  const message = complete ? '¡Encontraste los tres lugares del circuito!' :
+  const message = complete ? `¡Encontraste los ${missions.length} lugares del circuito!` :
     found ? mission.fact : target ? mission.clue : 'Este lugar no está disponible ahora. Puedes volver al mapa.';
 
-  return <main className="quibar-explorer" data-mission={Math.min(step, 2)} data-found={found}>
+  return <main className="quibar-explorer" data-mission={Math.min(step, missions.length - 1)} data-found={found}>
     <header>
       <strong><img className="quibar-explorer-mascot" src="/quibar/idle.png" alt=""/> Explora con Quíbar</strong>
       <button type="button" onClick={onExit}><ArrowLeft aria-hidden="true" size={19}/> Volver al mapa</button>

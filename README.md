@@ -93,7 +93,7 @@ Las fichas ficticias existentes no reciben coordenadas inventadas. Si falta mapa
 
 ## Modo explorador
 
-Pulsa **Modo explorador** en la barra superior del tótem. El recorrido propone tres misiones táctiles: encontrar **Kayak Las Aves**, ubicar el restaurante **Parque La Herradura** y descubrir **Abejas sin Fronteras**. Cada acierto suma un sello y muestra un dato del lugar. Puedes pedir una pista, elegir desde la lista o usar **Escuchar** si el navegador ofrece síntesis de voz.
+Pulsa **Modo explorador** en la barra superior del tótem. El recorrido propone seis misiones táctiles en **Kayak Las Aves**, **Parque La Herradura**, **Abejas sin Fronteras**, **Artesanía Nativa**, **Cabañas Rapa** y **Pastelería Dona Silvia**. Cada acierto suma un sello y muestra un dato del lugar. Puedes pedir una pista, elegir desde la lista o usar **Escuchar** si el navegador ofrece síntesis de voz.
 
 Las misiones usan fichas reales publicadas con coordenadas verificadas. Si en una instalación recién creada ves «Este lugar no está disponible ahora», carga y verifica las fichas antes de probar el recorrido. Las ocho fichas de demostración sirven para probar el catálogo inicial.
 
